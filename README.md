@@ -19,10 +19,10 @@
 
 ## Projects
 
-### [NovaSync](https://novasync.onrender.com) — Smart Expense Splitter
+### [NovaSync](https://github.com/Nandansai08/NovaSync) — Smart Expense Splitter
 Full-stack group expense platform. Core engine uses a **greedy graph algorithm** to reduce N×(N-1) transfers down to N-1 settlements.  
 `Node.js` `Express` `MongoDB` `JWT` `Greedy Algorithm`  
-[Live](https://novasync.onrender.com) · [GitHub](https://github.com/Nandansai08/NovaSync)
+[GitHub](https://github.com/Nandansai08/NovaSync)
 
 ### [TenderWise AI](https://tenderwiseai-ctehgcdyh5hrbhca.centralindia-01.azurewebsites.net/) — AI Tender Evaluator
 Production AI system that ingests tender documents (PDF, DOCX, images) via Azure Document Intelligence, extracts eligibility criteria, and evaluates each bidder automatically.  
@@ -53,10 +53,10 @@ Visual pixel-art editor for your GitHub contribution graph. Design names, logos,
 `Next.js 15` `TypeScript` `Tailwind CSS` `Prisma` `Supabase` `Azure`  
 [Live](https://gitgraphstudio-f9hqfjbcaje4cyfj.centralindia-01.azurewebsites.net) · [GitHub](https://github.com/Nandansai08/gitgraph.studio) · [Issues](https://github.com/Nandansai08/gitgraph.studio/issues)
 
-### [MomentsAI](https://main.d1b1qnz53c4sbl.amplifyapp.com/) — Milestone Website Generator
+### [MomentsAI](https://github.com/Nandansai08/momentsAi) — Milestone Website Generator
 SaaS that turns life milestones into personal websites in minutes. AI-generated letters and poems powered by Amazon Bedrock (Claude 3.5 Sonnet).  
 `Next.js` `TypeScript` `Amazon Bedrock` `Supabase` `Framer Motion`  
-[Live](https://main.d1b1qnz53c4sbl.amplifyapp.com/) · [GitHub](https://github.com/Nandansai08/momentsAi) · [Issues](https://github.com/Nandansai08/momentsAi/issues)
+[GitHub](https://github.com/Nandansai08/momentsAi) · [Issues](https://github.com/Nandansai08/momentsAi/issues)
 
 ### [TerraFlow](https://github.com/Nandansai08/terraflow) — 3D Globe Memory Layer
 Full-screen interactive WebGL/Cesium globe for pinning and sharing physical memories. Full monorepo with NestJS API, PostgreSQL, Socket.IO, and spatial H3 clustering.  
