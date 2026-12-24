@@ -8,14 +8,16 @@
     --primary: #1a2b28;
     --primary-soft: #2f6f5e;
     --primary-muted: #6f8a7c;
-    --secondary: #b5502f;
+    --secondary: #a94a2a;
     --secondary-soft: #f5ded3;
     --tertiary: #6b4226;
     --on-surface: #1a2b28;
     --on-variant: #4b5b53;
-    --outline: #6b7a72;
+    --outline: #5c6a63;
     --outline-variant: #d7ddd0;
     --accent-gold: #a8823f;
+    --accent-text: #7a5c24; /* darker brass: AA contrast for small text */
+    --halo: var(--background);
     --brass-bright: #c99a4a;
     --code-bg: #1a2b28;
     --code-str: #8fd4b8;
@@ -48,6 +50,7 @@
     --outline: #8a9a91;
     --outline-variant: #33413a;
     --accent-gold: #d9ac6c;
+    --accent-text: #d9ac6c;
     --brass-bright: #e8c383;
     --code-bg: #26332e;
     --code-str: #9fe3c8;
@@ -97,8 +100,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     color: var(--primary);
     background: transparent;
@@ -209,10 +212,18 @@ textarea {
 .achievement-card strong, .ach-label, .ach-context,
 .scroll-hint, .brand, .nav-links a {
     text-shadow:
-        0 0 2px var(--background), 0 0 2px var(--background), 0 0 2px var(--background),
-        0 0 4px var(--background), 0 0 4px var(--background), 0 0 4px var(--background),
-        0 0 7px var(--background), 0 0 7px var(--background);
+        0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 2px var(--halo),
+        0 0 4px var(--halo), 0 0 4px var(--halo), 0 0 4px var(--halo),
+        0 0 7px var(--halo), 0 0 7px var(--halo);
 }
+
+/* the halo must match whatever surface the text sits on */
+.project-card, .project-featured, .achievement-card, .skill-pill { --halo: var(--surface); }
+.site-footer { --halo: var(--surface-container); }
+
+/* filled buttons don't sit on the grid; a halo would smear their label */
+.nav-links .nav-resume-link,
+.nav-links .nav-hire-mobile { text-shadow: none; }
 
 .skip-link,
 .sr-only {
@@ -311,7 +322,7 @@ textarea {
 }
 
 .brand-accent {
-    color: var(--accent-gold);
+    color: var(--accent-text);
 }
 
 .nav-links {
@@ -351,7 +362,7 @@ textarea {
 .oss-label,
 .built-with-label,
 .coursework-row .kicker {
-    color: var(--accent-gold);
+    color: var(--accent-text);
 }
 
 .nav-links a {
@@ -372,6 +383,11 @@ textarea {
     height: 1.5px;
     background: var(--secondary);
     transition: width 200ms ease;
+}
+
+.nav-links .nav-resume-link::after,
+.nav-links .nav-hire-mobile::after {
+    display: none;
 }
 
 .nav-links a.active,
@@ -424,8 +440,8 @@ textarea {
 .menu-toggle {
     display: none;
     justify-self: end;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--primary);
     background: transparent;
@@ -460,7 +476,7 @@ textarea {
     display: inline-block;
     margin: 0 0 1.4rem;
     padding: 0.5rem 1.1rem;
-    color: var(--accent-gold);
+    color: var(--accent-text);
     font-family: "JetBrains Mono", monospace;
     font-size: 0.72rem;
     font-weight: 500;
@@ -748,7 +764,7 @@ textarea {
 
 .terminal-title {
     margin-left: auto;
-    color: rgba(238, 241, 234, 0.45);
+    color: rgba(238, 241, 234, 0.65);
     font-family: "JetBrains Mono", monospace;
     font-size: 0.68rem;
     text-transform: uppercase;
@@ -776,7 +792,7 @@ textarea {
 }
 
 .t-brace {
-    color: rgba(238, 241, 234, 0.5);
+    color: rgba(238, 241, 234, 0.65);
 }
 
 .t-bool {
@@ -863,7 +879,7 @@ textarea {
 
 .skill-group-title {
     margin: 0 0 0.75rem;
-    color: var(--accent-gold);
+    color: var(--accent-text);
     font-family: "JetBrains Mono", monospace;
     font-weight: 700;
     font-size: 0.7rem;
@@ -929,7 +945,7 @@ textarea {
     font-family: "JetBrains Mono", monospace;
     font-size: 0.85em;
     background: var(--secondary-soft);
-    color: var(--secondary);
+    color: var(--tertiary);
     border-radius: 2px;
 }
 
@@ -1281,13 +1297,13 @@ textarea {
     margin: 0 0 0.6rem;
     font-family: "JetBrains Mono", monospace;
     font-size: 0.76rem;
-    color: var(--accent-gold);
+    color: var(--accent-text);
 }
 
 .oss-contribute svg { display: none; }
 
 .oss-contribute a {
-    color: var(--accent-gold);
+    color: var(--accent-text);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1324,7 +1340,7 @@ textarea {
     font-style: italic;
 }
 
-.contact-copy p {
+.contact-copy p:not(.kicker) {
     max-width: 560px;
     margin: 1rem 0 1.4rem;
     color: var(--on-variant);
@@ -1362,7 +1378,7 @@ textarea {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent-gold);
+    color: var(--accent-text);
     transition: color 250ms ease;
 }
 
@@ -1620,7 +1636,7 @@ textarea {
 
 .site-footer h3 {
     margin: 0 0 1.2rem;
-    color: var(--accent-gold);
+    color: var(--accent-text);
     font-family: "JetBrains Mono", monospace;
     font-size: 0.72rem;
     font-weight: 700;
@@ -1690,6 +1706,12 @@ textarea {
 .reveal.visible {
     opacity: 1;
     transform: none;
+}
+
+/* .reveal's transform/transition would otherwise override the card hover lift */
+.reveal.visible:is(.project-card, .project-featured, .achievement-card, .terminal):hover {
+    transform: translate(-2px, -2px);
+    transition: transform 300ms ease, box-shadow 300ms ease;
 }
 
 .delay-1 {
